@@ -16,13 +16,7 @@ print(f"====> LATEST STATES\n{latest_states}\n")
 
 
 # CREATE usa-state-additions-regional.csv
-df_usa_state_additions_regional = pd.DataFrame(columns=[
-    "StateRegion",
-    "Years"
-]).astype({
-    "StateRegion": "string",
-    "Years": "string"
-})
+df_usa_state_additions_regional = pd.DataFrame(columns=["StateRegion", "Years"])
 
 regions = {
     "East Coast north": ["Maine", "Vermont", "New Hampshire", "Massachusetts", "Connecticut", "Rhode Island", "New York", "Pennsylvania", "New Jersey", "Maryland", "Delaware", "Virginia", "West Virginia"],
@@ -46,4 +40,10 @@ for region in regions:
 df_usa_state_additions_regional.to_csv("dataset/usa-state-additions-regional.csv", index=False)
 
 # REVIEW usa-state-additions-regional.csv
-# ...
+
+# .info()
+df_usa_state_additions_regional["StateRegion"] = df_usa_state_additions_regional["StateRegion"].astype("string")
+df_usa_state_additions_regional["Years"] = df_usa_state_additions_regional["Years"].astype("string")
+
+# printing
+print(df_usa_state_additions_regional)

@@ -8,20 +8,20 @@ df_usa_state_additions = pd.read_csv("dataset/usa-state-additions.csv")
 df_usa_state_additions["State"] = df_usa_state_additions["State"].astype("string")
 
 # printing
-earliest_states = df_usa_state_additions.sort_values(by="DateOfAddition").head()
+earliest_states = df_usa_state_additions.sort_values(by="Year").head()
 print(f"\n====> EARLIEST STATES\n{earliest_states}\n")
 
-latest_states = df_usa_state_additions.sort_values(by="DateOfAddition", ascending=False).head().sort_values(by="DateOfAddition", ascending=True)
+latest_states = df_usa_state_additions.sort_values(by="Year", ascending=False).head().sort_values(by="Year", ascending=True)
 print(f"====> LATEST STATES\n{latest_states}\n")
 
 
 # CREATE usa-state-additions-regional.csv
 df_usa_state_additions_regional = pd.DataFrame(columns=[
     "StateRegion",
-    "DatesOfAddition"
+    "Years"
 ]).astype({
     "StateRegion": "string",
-    "DatesOfAddition": "string"
+    "Years": "string"
 })
 
 regions = {
@@ -35,12 +35,12 @@ regions = {
 
 for region in regions:
 
-    earliest_regional_state_date = df_usa_state_additions[df_usa_state_additions["State"].isin(regions[region])]["DateOfAddition"].min()
-    latest_regional_state_date = df_usa_state_additions[df_usa_state_additions["State"].isin(regions[region])]["DateOfAddition"].max()
+    earliest_regional_state_date = df_usa_state_additions[df_usa_state_additions["State"].isin(regions[region])]["Year"].min()
+    latest_regional_state_date = df_usa_state_additions[df_usa_state_additions["State"].isin(regions[region])]["Year"].max()
 
     df_usa_state_additions_regional.loc[len(df_usa_state_additions_regional)] = {
         "StateRegion": region,
-        "DatesOfAddition": f"{earliest_regional_state_date}-{latest_regional_state_date}"
+        "Years": f"{earliest_regional_state_date}-{latest_regional_state_date}"
     }
 
 df_usa_state_additions_regional.to_csv("dataset/usa-state-additions-regional.csv", index=False)
